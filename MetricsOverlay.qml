@@ -34,12 +34,12 @@ PanelWindow {
 
   anchors {
     top: true
-    right: true
+    left: true
   }
 
   margins {
-    top: Commons.Style.space(455)
-    right: 0
+    top: Commons.Style.space(531)
+    left: 0
   }
 
   implicitWidth: cardWidth + horizontalInset
@@ -52,7 +52,7 @@ PanelWindow {
   exclusionMode: ExclusionMode.Ignore
 
   mask: Region {
-    x: metricsWindow.isRevealed ? 0 : (metricsWindow.width - metricsWindow.edgeRevealSize)
+    x: 0
     y: 0
     width: metricsWindow.isRevealed ? metricsWindow.width : metricsWindow.edgeRevealSize
     height: metricsWindow.height
@@ -84,7 +84,7 @@ PanelWindow {
     id: edgeHoverArea
     anchors.top: parent.top
     anchors.bottom: parent.bottom
-    anchors.right: parent.right
+    anchors.left: parent.left
     width: metricsWindow.edgeRevealSize
     hoverEnabled: true
     acceptedButtons: Qt.NoButton
@@ -98,7 +98,7 @@ PanelWindow {
     width: metricsWindow.cardWidth
     implicitHeight: mainCol.implicitHeight + Commons.Style.space(28)
     anchors.top: parent.top
-    x: metricsWindow.isRevealed ? 0 : (parent.width - metricsWindow.edgeRevealSize)
+    x: metricsWindow.isRevealed ? metricsWindow.horizontalInset : (metricsWindow.edgeRevealSize - metricsWindow.cardWidth)
     radius: Commons.Style.space(12)
     color: Qt.rgba(Commons.Color.background.r, Commons.Color.background.g, Commons.Color.background.b, 0.85)
     border.width: 1
@@ -434,7 +434,7 @@ PanelWindow {
 
   // Edge Grab Handle Pill (when collapsed in auto-hide mode)
   Rectangle {
-    anchors.left: hudFrame.left
+    anchors.right: hudFrame.right
     anchors.verticalCenter: hudFrame.verticalCenter
     width: 6
     height: 80
