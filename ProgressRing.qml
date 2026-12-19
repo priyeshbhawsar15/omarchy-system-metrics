@@ -1,103 +1,75 @@
 import QtQuick
-import qs.Commons as Commons
 
+// One usage ring in the glass style shared with the AI quota cards: the
+// share used inside, the name and amount beneath.
 Item {
   id: ring
 
   property real percent: 0
   property string title: "Memory"
-  property string detail: "0 GB / 0 GB"
-  property color ringColor: Commons.Color.accent
-  property color trackColor: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.10)
-  property string icon: "󰍛"
+  property string detail: ""
+  property color ringColor: g.accent
 
-  implicitWidth: 165
-  implicitHeight: 140
+  Glass { id: g }
+
+  implicitWidth: 150
+  implicitHeight: 88 + 6 + label.implicitHeight + amount.implicitHeight
 
   Canvas {
     id: canvas
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    width: 96
-    height: 96
+    width: 88
+    height: 88
     antialiasing: true
 
     onPaint: {
       var ctx = getContext("2d")
-      ctx.clearRect(0, 0, width, height)
-      
-      var centerX = width / 2
-      var centerY = height / 2
-      var radius = (width - 12) / 2
-      
-      // Track
+      ctx.reset()
+      var c = width / 2, r = 39
+      ctx.lineWidth = 7
       ctx.beginPath()
-      ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI)
-      ctx.lineWidth = 6
-      ctx.strokeStyle = ring.trackColor
+      ctx.arc(c, c, r, 0, 2 * Math.PI)
+      ctx.strokeStyle = g.track
       ctx.stroke()
-      
-      // Active Arc
-      var startAngle = -Math.PI / 2
-      var endAngle = startAngle + (Math.max(0, Math.min(100, ring.percent)) / 100) * 2 * Math.PI
-      
-      ctx.beginPath()
-      ctx.arc(centerX, centerY, radius, startAngle, endAngle)
-      ctx.lineWidth = 6
-      ctx.lineCap = "round"
-      ctx.strokeStyle = ring.ringColor
-      ctx.stroke()
+      var share = Math.max(0, Math.min(100, ring.percent)) / 100
+      if (share > 0) {
+        ctx.beginPath()
+        ctx.arc(c, c, r, -Math.PI / 2, -Math.PI / 2 + share * 2 * Math.PI)
+        ctx.lineCap = "round"
+        ctx.strokeStyle = ring.ringColor
+        ctx.stroke()
+      }
     }
   }
 
   onPercentChanged: canvas.requestPaint()
+  onRingColorChanged: canvas.requestPaint()
   Component.onCompleted: canvas.requestPaint()
 
-  // Center text inside the ring
-  Column {
+  Txt {
     anchors.centerIn: canvas
-    spacing: 0
-
-    Text {
-      anchors.horizontalCenter: parent.horizontalCenter
-      text: Math.round(ring.percent) + "%"
-      color: Commons.Color.foreground
-      font.family: Commons.Style.font.family
-      font.pixelSize: Commons.Style.font.bodySmall
-      font.weight: Font.Bold
-    }
-
-    Text {
-      anchors.horizontalCenter: parent.horizontalCenter
-      text: ring.icon
-      color: ring.ringColor
-      font.family: Commons.Style.font.family
-      font.pixelSize: Commons.Style.font.caption
-    }
+    text: Math.round(ring.percent) + "%"
+    font.pixelSize: g.title
+    font.weight: Font.Bold
   }
 
-  // Label & Detail below the ring
-  Column {
+  Txt {
+    id: label
     anchors.top: canvas.bottom
-    anchors.topMargin: Commons.Style.space(4)
+    anchors.topMargin: 6
     anchors.horizontalCenter: parent.horizontalCenter
-    spacing: 1
+    text: ring.title
+    font.pixelSize: g.small
+    font.weight: Font.DemiBold
+  }
 
-    Text {
-      anchors.horizontalCenter: parent.horizontalCenter
-      text: ring.title
-      color: Commons.Color.foreground
-      font.family: Commons.Style.font.family
-      font.pixelSize: Commons.Style.font.caption
-      font.weight: Font.DemiBold
-    }
-
-    Text {
-      anchors.horizontalCenter: parent.horizontalCenter
-      text: ring.detail
-      color: Commons.Color.muted
-      font.family: Commons.Style.font.family
-      font.pixelSize: Commons.Style.font.caption - 1
-    }
+  Txt {
+    id: amount
+    anchors.top: label.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    text: ring.detail
+    font.pixelSize: g.caption
+    color: g.quiet
   }
 }

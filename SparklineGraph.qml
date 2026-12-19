@@ -12,6 +12,7 @@ Canvas {
   antialiasing: true
 
   onPointsChanged: requestPaint()
+  onLineColorChanged: requestPaint()
   Component.onCompleted: requestPaint()
 
   onPaint: {
