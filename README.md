@@ -1,14 +1,14 @@
 # System Metrics HUD for Omarchy
 
-Real-time CPU, GPU, Network graphs, circular RAM/VRAM progress meters, and temperature telemetry desktop HUD pinned to monitor DP-4.
+Live CPU, GPU and network graphs, memory and graphics-memory rings, and temperatures, as a glass desktop card on monitor DP-4.
 
 ## Features
 
-- Pinned directly to portrait monitor `DP-4`.
-- Circular progress rings for System RAM and GPU VRAM (used / total GB and percentage).
-- Real-time sparkline graphs for CPU usage (with CPU temperature in °C).
-- Real-time sparkline graphs for AMD GPU usage (with GPU temperature in °C).
-- Real-time network throughput graph (Download/Upload rates).
+- A glass card titled "System" at the foot of the left column of the DP-4 widget grid (photo frame, Weather, System), 16px below Weather. `Glass.qml` is the token file shared with the other desktop widgets: Aether background at 58% alpha over compositor blur (a Hyprland layer rule installed by arch-setup), 1.2× body text, every colour from the live palette.
+- Memory and graphics memory as rings (share used inside, used / total beneath), in the same style as the AI quota cards.
+- CPU, GPU and network rows, each with its value (usage and temperature, or download and upload) and a sparkline.
+- Usage at or above 90% turns a ring or sparkline to the warning colour; a temperature at or above 90°C turns its value to the warning colour.
+- Auto-Hide (left edge, 14px reveal strip, 6×80 handle, 700ms delay) and Pin (Overlay layer); both persist in `~/.local/state/omarchy/system-metrics/settings.json`. Motion follows Omarchy's animation setting.
 - CLI helper: `system-metrics-collector once`.
 
 ## License
