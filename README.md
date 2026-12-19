@@ -22,3 +22,7 @@ reload automatically. When the target is absent or no target is configured,
 the HUD uses the second connected screen, then the first. Zero screens creates
 no window. Pin and auto-hide preferences remain in the existing state file.
 Screen selection regression tests: `node tests/screen-target.test.cjs`.
+
+## Staying clickable over a video wallpaper
+
+While a video wallpaper plays, Omarchy shows a transparent full-screen `omarchy-background` window on the same bottom layer as the desktop widgets, to catch desktop double-clicks. Hyprland stacks windows in a layer by the order they appear, so whenever that catcher appears after the widget it sits on top and swallows every click. `StayClickable.qml` watches Hyprland's `openlayer>>omarchy-background` event and, 150ms later, moves the widget to the background layer for 80ms and back, which puts it on top of the bottom layer again. Pinned widgets are on the overlay layer and are unaffected. `StayClickable.qml` is identical in all six desktop widgets.
